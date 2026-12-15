@@ -124,9 +124,6 @@ class Log
 		try {
 			do {
 				$curClassPropList = $reflClass->getProperties();
-				foreach ($curClassPropList as $p) {
-					$p->setAccessible(true);
-				}
 				$properties = array_merge($curClassPropList, $properties);
 			} while ($reflClass = $reflClass->getParentClass());
 		} catch (\ReflectionException $e) { }
@@ -160,7 +157,7 @@ class Log
 			
 			if(strcmp($prop->getName(),$sensitiveField->tagName)==0)
 			{
-				$prop->setValue($obj,preg_replace($inputPattern,$inputReplacement,$prop->getValue($obj)));
+				$prop->setValue($obj,preg_replace($inputPattern,$inputReplacement,(string)$prop->getValue($obj)));
 				return $prop->getValue($obj);
 			}
 		}

@@ -107,7 +107,6 @@ class HttpClient
             }
 
         }
-        curl_close($curl_request);
 
         return $xmlResponse;
     }
